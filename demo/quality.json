@@ -1,0 +1,29 @@
+{
+ "max_validations_per_job": 10,
+ "requirements": [
+  {
+   "name": "Base polygon",
+   "is_base": true,
+   "annotation_type": "polygon",
+   "metric": "accuracy",
+   "required_score": 0.8,
+   "filter": ""
+  },
+  {
+   "name": "Every item found",
+   "is_base": false,
+   "annotation_type": "polygon",
+   "metric": "recall",
+   "required_score": 0.95,
+   "filter": "{\"in\":[{\"var\":\"shape.label\"},[\"carton\",\"mailer\"]]}"
+  },
+  {
+   "name": "No phantom items",
+   "is_base": false,
+   "annotation_type": "polygon",
+   "metric": "precision",
+   "required_score": 0.9,
+   "filter": "{\"in\":[{\"var\":\"shape.label\"},[\"carton\",\"mailer\"]]}"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+# Runs model/parcel_seg_func.py. scripts/auto_annotate.sh installs these on first use.
+# On Linux it takes torch and torchvision from the CPU index (https://download.pytorch.org/whl/cpu),
+# which avoids the multi-GB GPU build. torch and torchvision must come from the same index.
+torch
+torchvision
+# Headless OpenCV build of Ultralytics: same code and version numbers as `ultralytics`, but it
+# imports on servers, containers and WSL without libGL. 8.4.232 is the version the model was trained with.
+ultralytics-opencv-headless==8.4.232
